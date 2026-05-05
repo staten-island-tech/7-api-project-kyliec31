@@ -1,18 +1,41 @@
 import requests
 
-def getPoke(poke):
-    response = requests.get(f"https://pokeapi.co/api/v2/pokemon/{poke.lower()}")
-    if response.status_code != 200:
-        print("Error fetching data!")
-        return None
-    
+def get_dog():
+    response = requests.get(f"https://dog-api.kinduff.com/api/facts")
     data = response.json()
     return {
         "name": data["name"],
-        "height": data["height"],
-        "weight": data["weight"],
-        "types": [t["type"]["name"] for t in data["types"]]
+        "protectiveness": data["protectiveness"],
+        "trainability": data["trainability"]
     }
 
-pokemon = getPoke("Bulbasaur")
-print(pokemon)
+def get_cat():
+    response = requests.get(f"https://api.api-ninjas.com/v1/cats")
+    data = response.json()
+    return {
+        "name": data["name"],
+        "family_friendly": data["family_friendly"],
+        "playfulness": data["playfulness"]
+    }
+
+while True:
+    print("What animal would you like to know about?")
+    print("1. Dog")
+    print("2. Cat")
+    print("3. Exit")
+
+    choice = input("Enter your animal choice: ")
+
+
+    if choice == "1":
+        print("Dog:")
+        print(get_dog())
+    elif choice == "2":
+        print("Cat:")
+        print(get_cat())
+    elif choice == "3":
+        break
+    else:
+        print("Invalid choice. Please try again.")
+    
+ 

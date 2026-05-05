@@ -1,7 +1,7 @@
 import requests
 
 def get_dog():
-    response = requests.get(f"https://dog-api.kinduff.com/api/facts")
+    response = requests.get(f"https://api.api-ninjas.com/v1/dogs")
     data = response.json()
     return {
         "name": data["name"],

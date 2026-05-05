@@ -1,7 +1,7 @@
 import requests
 
-def get_dog():
-    response = requests.get(f"https://api.api-ninjas.com/v1/dogs")
+def get_golden_retriever():
+    response = requests.get(f"https://api.api-ninjas.com/v1/dogs?name=golden%20retriever")
     data = response.json()
     return {
         "name": data["name"],
@@ -9,30 +9,28 @@ def get_dog():
         "trainability": data["trainability"]
     }
 
-def get_cat():
+""" def get_cat():
     response = requests.get(f"https://api.api-ninjas.com/v1/cats")
     data = response.json()
     return {
         "name": data["name"],
         "family_friendly": data["family_friendly"],
         "playfulness": data["playfulness"]
-    }
+    }"""
 
 while True:
-    print("What animal would you like to know about?")
-    print("1. Dog")
-    print("2. Cat")
+    print("Which dog breed would you like to know about?")
+    print("1. Golden Retriever")
+    print("2. ")
     print("3. Exit")
 
     choice = input("Enter your animal choice: ")
 
 
     if choice == "1":
-        print("Dog:")
-        print(get_dog())
+        print(get_golden_retriever())
     elif choice == "2":
-        print("Cat:")
-        print(get_cat())
+        print("ge")
     elif choice == "3":
         break
     else:
